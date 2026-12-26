@@ -1,1 +1,1 @@
-# B1Ying.github.io.
+# B1Ying.github.io
