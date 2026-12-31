@@ -958,6 +958,37 @@ body.theme-forest .hint-box {
 
 
 
+<style id="static-mode-cleanup">
+  #createComicBtn, #comicTopicInput, #comicGenStatus,
+  #generateStoryBtn, #storyTopicInput, #storyGenStatus,
+  button[onclick*="deleteComicItem"], button[onclick*="deleteStoryItem"],
+  button[onclick*="createNewComic"], button[onclick*="createNewStory"],
+  button[onclick*="generateStory"], button[onclick*="generateComic"] {
+    display: none !important;
+  }
+</style>
+<script>
+(function() {
+  function hideGeneratorCards() {
+    document.querySelectorAll('button').forEach(btn => {
+      const txt = (btn.innerText || '').trim();
+      if (txt.includes('Generate Story') || txt.includes('Generate Comic') || txt.includes('Delete')) {
+        const card = btn.closest('.card');
+        if (card && (txt.includes('Generate Story') || txt.includes('Generate Comic'))) {
+          card.style.display = 'none';
+        } else {
+          btn.style.display = 'none';
+        }
+      }
+    });
+  }
+  const obs = new MutationObserver(hideGeneratorCards);
+  window.addEventListener('DOMContentLoaded', () => {
+    hideGeneratorCards();
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
 </head>
 <body>
 <header>
