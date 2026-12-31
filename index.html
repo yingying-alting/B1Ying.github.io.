@@ -2371,5 +2371,25 @@ window.createNewComic = async function(presetTopic = null, forcedMode = 'animal'
 
 
 
+<style id="mobile-fix">
+@media (max-width: 640px) {
+  header { padding: 8px 10px !important; flex-wrap: wrap; gap: 6px; }
+  header > div:last-child { flex: 0 0 100%; min-width: 0; max-width: 100%; flex-wrap: nowrap !important; overflow-x: auto; }
+  header .badge, header .toolbar-group { flex: none; white-space: nowrap; }
+  header .badge { padding: 4px 8px; font-size: .75rem; }
+  header, .nav, .container { width: auto; max-width: 100vw; min-width: 0; }
+  .nav { position: sticky; top: 0; z-index: 50; display: flex !important; flex-direction: row !important;
+         flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px !important; padding: 8px !important; }
+  .nav-row { display: contents !important; }
+  .nav-cat { display: none !important; }
+  .nav button { flex: none; white-space: nowrap; min-height: 44px; padding: 8px 12px; }
+  .container { margin: 10px auto; padding: 0 10px 32px; }
+  .card { padding: 14px; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr) !important; }
+  #app * { max-width: 100%; min-width: 0; }
+  #app img, #app svg, #app canvas { height: auto; }
+  input, select, textarea { font-size: 16px !important; }
+}
+</style>
 </body>
 </html>
