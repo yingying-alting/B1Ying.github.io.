@@ -13,7 +13,16 @@
     if (pathname === '/api/stories') return _origFetch('./stories.json');
     if (pathname === '/api/tts') {
       let text = '';
-      try { text = (init && init.body ? JSON.parse(init.body).text : '') || ''; } catch (e) {}
+      try {
+        const uObj = new URL(rawUrl, window.location.href);
+        text = uObj.searchParams.get('text') || uObj.searchParams.get('q') || '';
+      } catch (e) {}
+      if (!text && init && init.body) {
+        try {
+          const b = JSON.parse(init.body);
+          text = b.text || b.phrase || b.sentence || b.word || '';
+        } catch (e) {}
+      }
       const fname = STATIC_AUDIO_MAP[text.trim()];
       if (fname) {
         const mp3Res = await _origFetch('./audio/' + fname);
