@@ -972,9 +972,9 @@ body.theme-forest .hint-box {
   function hideGeneratorCards() {
     document.querySelectorAll('button').forEach(btn => {
       const txt = (btn.innerText || '').trim();
-      if (txt.includes('Generate Story') || txt.includes('Generate Comic') || txt.includes('Delete')) {
+      if (/Generate.*(Story|Comic)|Delete/i.test(txt)) {
         const card = btn.closest('.card');
-        if (card && (txt.includes('Generate Story') || txt.includes('Generate Comic'))) {
+        if (card && /Generate.*(Story|Comic)/i.test(txt)) {
           card.style.display = 'none';
         } else {
           btn.style.display = 'none';
