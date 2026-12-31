@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+(function() {
+  const _origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (url.includes('/api/comics')) return _origFetch('./comics.json');
+    if (url.includes('/api/stories')) return _origFetch('./stories.json');
+    if (url.includes('/api/')) {
+      return new Response(JSON.stringify({ok: true, static: true}), {
+        status: 200,
+        headers: {'Content-Type': 'application/json'}
+      });
+    }
+    return _origFetch(input, init);
+  };
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eesti B1 Seiklus — A2 to B1 Game</title>
@@ -1751,7 +1768,7 @@ async function deleteStoryItem(btn) {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({filename: fname, title_et: title})
   });
-  STORIES_LIST = await (await fetch('./stories.json')).json();
+  STORIES_LIST = await (await fetch('/api/stories')).json();
   storyIdx = 0;
   renderStories();
 }
@@ -1795,7 +1812,7 @@ async function renderComics() {
   const app = document.getElementById('app');
   if (!COMICS_LIST.length) {
     try {
-      const res = await fetch('./comics.json');
+      const res = await fetch('/api/comics');
       COMICS_LIST = await res.json();
     } catch (e) { console.error(e); }
   }
@@ -2089,7 +2106,7 @@ async function renderStories() {
   stopWholeStory();
   const app = document.getElementById('app');
   if (!STORIES_LIST.length) {
-    try { STORIES_LIST = await (await fetch('./stories.json')).json(); } catch (e) {}
+    try { STORIES_LIST = await (await fetch('/api/stories')).json(); } catch (e) {}
   }
   if (!STORIES_LIST.length) {
     app.innerHTML = `<div class="card"><h2>🦊 Loomalood</h2><p>Run <code>uv run --env-file .env python generate_animal_story.py</code> first, then refresh.</p></div>`;
